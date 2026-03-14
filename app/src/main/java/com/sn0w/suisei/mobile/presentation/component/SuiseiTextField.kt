@@ -34,6 +34,7 @@ fun SuiseiTextField(
     value: String,
     placeholder : String,
     isSecret: Boolean = false,
+    isError: Boolean = false,
     onValueChange: (String) -> Unit) {
 
     val isFocused = remember { mutableStateOf(false) }
@@ -92,6 +93,14 @@ fun SuiseiTextField(
                 }
             }
         )
+        Spacer(modifier = Modifier.height(4.dp))
+        if (isError) {
+            Text(
+                text = "Invalid username/email or password",
+                fontSize = 12.sp,
+                color = CatppuccinLatte.red
+            )
+        }
     }
 }
 

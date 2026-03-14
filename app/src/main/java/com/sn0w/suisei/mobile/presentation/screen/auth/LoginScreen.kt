@@ -4,20 +4,21 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.sn0w.suisei.mobile.presentation.component.SuiseiButton
 import com.sn0w.suisei.mobile.presentation.component.SuiseiClickableText
 import com.sn0w.suisei.mobile.presentation.component.SuiseiTextField
@@ -26,15 +27,30 @@ import com.sn0w.suisei.mobile.presentation.theme.SuiseiTheme
 
 @Composable
 fun LoginScreen(
-    onNavigateToRegister: () -> Unit
+    onNavigateToRegister: () -> Unit,
+    onNavigateToHome: () -> Unit,
+    viewModel: LoginViewModel = hiltViewModel()
 ) {
+    val uiState = viewModel.uiState
+
+    LaunchedEffect(uiState.isSuccess) {
+        if (uiState.isSuccess) {
+            onNavigateToHome()
+        }
+    }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(CatppuccinLatte.base)
+            .windowInsetsPadding(WindowInsets.safeDrawing)
             .padding(16.dp, 24.dp)
     ) {
         LoginContent(
+            uiState = uiState,
+            onIdentifierChange = viewModel::onIdentifierChange,
+            onPasswordChange = viewModel::onPasswordChange,
+            onLoginClick = viewModel::login,
             onNavigateToRegister
         )
     }
@@ -42,11 +58,12 @@ fun LoginScreen(
 
 @Composable
 private fun LoginContent(
+    uiState: LoginUiState,
+    onIdentifierChange: (String) -> Unit,
+    onPasswordChange: (String) -> Unit,
+    onLoginClick: () -> Unit,
     onNavigateToRegister: () -> Unit
 ) {
-    var username by remember { mutableStateOf("") }
-    var password by remember { mutableStateOf("") }
-
     Column() {
         Column {
             Text(
@@ -66,19 +83,21 @@ private fun LoginContent(
         Column() {
             SuiseiTextField(
                 label = "Username",
-                value = username,
+                value = uiState.identifier,
                 placeholder = "Please input your Username or Email",
-                onValueChange = {username = it}
+                isError = !uiState.errorMessage.isEmpty(),
+                onValueChange = onIdentifierChange
             )
 
             Spacer(modifier = Modifier.height(16.dp))
 
             SuiseiTextField(
                 label = "Password",
-                value = password,
+                value = uiState.password,
                 isSecret = true,
                 placeholder = "Please input your Password",
-                onValueChange = {password = it}
+                isError = !uiState.errorMessage.isEmpty(),
+                onValueChange = onPasswordChange
             )
         }
 
@@ -88,8 +107,8 @@ private fun LoginContent(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             SuiseiButton(
-                label = "Login",
-                onClick = {}
+                label = if (uiState.isLoading) "Loading..." else "Login",
+                onClick = onLoginClick
             )
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -110,6 +129,7 @@ private fun LoginContent(
 private fun LoginContentPreview() {
     SuiseiTheme() {
         LoginScreen(
+            onNavigateToHome = {},
             onNavigateToRegister = {}
         )
     }
