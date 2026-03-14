@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,6 +30,8 @@ fun RegisterScreen() {
 fun RegisterContent() {
     var firstName by remember { mutableStateOf("") }
     var lastName by remember { mutableStateOf("") }
+    var username by remember { mutableStateOf("") }
+
 
     Column() {
         Column {
@@ -38,7 +41,7 @@ fun RegisterContent() {
                 color = CatppuccinLatte.text
             )
             Text(
-                text = "Create an account for using suisei, plase enter your personal information",
+                text = "Create an account for using suisei, please enter your personal information",
                 fontSize = 12.sp,
                 color = CatppuccinLatte.subtext0
             )
@@ -64,6 +67,33 @@ fun RegisterContent() {
                 modifier = Modifier.weight(1f)
             )
         }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        SuiseiTextField(
+            label = "Username",
+            value = username,
+            placeholder = "Please input your username",
+            onValueChange = { firstName = it },
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        SuiseiTextField(
+            label = "Email",
+            value = username,
+            placeholder = "Please input your email",
+            onValueChange = { firstName = it },
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        SuiseiTextField(
+            label = "Phone Number",
+            value = username,
+            placeholder = "Please input your phone number",
+            onValueChange = { firstName = it },
+        )
     }
 }
 

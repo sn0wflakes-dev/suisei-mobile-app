@@ -27,13 +27,18 @@ import androidx.compose.ui.unit.sp
 import com.sn0w.suisei.mobile.presentation.theme.CatppuccinLatte
 import com.sn0w.suisei.mobile.presentation.theme.SuiseiTheme
 
+enum class TextFieldType {
+    TEXT,
+    PHONE_NUMBER,
+    PASSWORD
+}
 @Composable
 fun SuiseiTextField(
     modifier: Modifier = Modifier,
     label: String,
     value: String,
     placeholder : String,
-    isSecret: Boolean = false,
+    type: TextFieldType = TextFieldType.TEXT,
     isError: Boolean = false,
     onValueChange: (String) -> Unit) {
 
@@ -50,7 +55,7 @@ fun SuiseiTextField(
             value = value,
             onValueChange = onValueChange,
             singleLine = true,
-            visualTransformation = if (isSecret)
+            visualTransformation = if (type == TextFieldType.PASSWORD)
                 PasswordVisualTransformation(mask = '\u2022')
             else
                 VisualTransformation.None,
