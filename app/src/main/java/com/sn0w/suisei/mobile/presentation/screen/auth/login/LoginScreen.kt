@@ -1,4 +1,4 @@
-package com.sn0w.suisei.mobile.presentation.screen.auth
+package com.sn0w.suisei.mobile.presentation.screen.auth.login
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -23,6 +23,7 @@ import com.sn0w.suisei.mobile.presentation.component.SuiseiButton
 import com.sn0w.suisei.mobile.presentation.component.SuiseiClickableText
 import com.sn0w.suisei.mobile.presentation.component.SuiseiTextField
 import com.sn0w.suisei.mobile.presentation.component.TextFieldType
+import com.sn0w.suisei.mobile.presentation.screen.auth.LoginUiState
 import com.sn0w.suisei.mobile.presentation.theme.CatppuccinLatte
 import com.sn0w.suisei.mobile.presentation.theme.SuiseiTheme
 
@@ -65,7 +66,7 @@ private fun LoginContent(
     onLoginClick: () -> Unit,
     onNavigateToRegister: () -> Unit
 ) {
-    Column() {
+    Column {
         Column {
             Text(
                 text =  "Welcome Back \uD83D\uDC4B",
@@ -81,12 +82,13 @@ private fun LoginContent(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        Column() {
+        Column {
             SuiseiTextField(
                 label = "Username",
                 value = uiState.identifier,
                 placeholder = "Please input your Username or Email",
                 isError = !uiState.errorMessage.isEmpty(),
+                errorMessage = "Invalid Username/Email or Password",
                 onValueChange = onIdentifierChange
             )
 
@@ -95,9 +97,11 @@ private fun LoginContent(
             SuiseiTextField(
                 label = "Password",
                 value = uiState.password,
-                type = TextFieldType.PASSWORD,
+                type = TextFieldType.TEXT,
+                isSecret = true,
                 placeholder = "Please input your Password",
                 isError = !uiState.errorMessage.isEmpty(),
+                errorMessage = "Invalid Username/Email or Password",
                 onValueChange = onPasswordChange
             )
         }
@@ -128,7 +132,7 @@ private fun LoginContent(
 @Preview(showBackground = true)
 @Composable
 private fun LoginScreenPreview() {
-    SuiseiTheme() {
+    SuiseiTheme {
         LoginScreen(
             onNavigateToHome = {},
             onNavigateToRegister = {}

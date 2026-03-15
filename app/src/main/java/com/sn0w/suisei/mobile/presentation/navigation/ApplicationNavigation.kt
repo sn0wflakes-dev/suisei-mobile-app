@@ -4,9 +4,9 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.sn0w.suisei.mobile.presentation.screen.auth.LoginScreen
-import com.sn0w.suisei.mobile.presentation.screen.auth.RegisterScreen
-import com.sn0w.suisei.mobile.presentation.screen.home.HomeContent
+import com.sn0w.suisei.mobile.presentation.screen.auth.login.LoginScreen
+import com.sn0w.suisei.mobile.presentation.screen.auth.register.RegisterScreen
+import com.sn0w.suisei.mobile.presentation.screen.auth.verify.VerifyScreen
 import com.sn0w.suisei.mobile.presentation.screen.home.HomeScreen
 
 @Composable
@@ -29,11 +29,22 @@ fun ApplicationNavigation() {
         }
 
         composable(ApplicationRoutes.REGISTER) {
-            RegisterScreen()
+            RegisterScreen(
+                onNavigateToLogin = {
+                    navController.navigate(ApplicationRoutes.LOGIN)
+                },
+                onNavigateToVerify = {
+                    navController.navigate(ApplicationRoutes.VERIFY)
+                }
+            )
         }
 
         composable ( ApplicationRoutes.HOME ) {
             HomeScreen()
+        }
+
+        composable (ApplicationRoutes.VERIFY) {
+            VerifyScreen()
         }
     }
 }

@@ -1,7 +1,7 @@
 package com.sn0w.suisei.mobile.common.di
 
 import com.sn0w.suisei.mobile.core.repository.AuthRepository
-import com.sn0w.suisei.mobile.core.repository.impl.AuthRepositoryImpl
+import com.sn0w.suisei.mobile.data.remote.repository.AuthRepositoryImpl
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn

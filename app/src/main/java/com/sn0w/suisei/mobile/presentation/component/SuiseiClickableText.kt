@@ -53,7 +53,7 @@ fun SuiseiClickableText(
 @Preview(showBackground = true)
 @Composable
 fun SuiseiClickableTextPreview() {
-    SuiseiTheme() {
+    SuiseiTheme {
         SuiseiClickableText(
             prefix = "Didn’t have account, ",
             clickableText = "create one",
